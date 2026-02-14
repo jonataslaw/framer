@@ -45,7 +45,8 @@ jobs:
       - run: dart pub get
       - run: dart pub global activate coverage
       - run: dart test --coverage=coverage
-      - name: Generate LCOV & enforce 100 %
+
+      - name: Generate LCOV
         run: |
           format_coverage \
             --packages=.dart_tool/package_config.json \
@@ -54,6 +55,17 @@ jobs:
             --in=coverage \
             --out=coverage/lcov.info
 
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4.0.1
+        with:
+          files: coverage/lcov.info
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: jonataslaw/framer
+          fail_ci_if_error: false
+          verbose: true
+
+      - name: Enforce 100% coverage
+        run: |
           awk -F: '
             /^LF:/{lf+=$2}
             /^LH:/{lh+=$2}

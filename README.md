@@ -1,5 +1,7 @@
 # framer
 
+[![Coverage Status](https://codecov.io/gh/jonataslaw/framer/branch/main/graph/badge.svg)](https://codecov.io/gh/jonataslaw/framer)
+
 **Fast, incremental framing for byte streams with hard progress guarantees and built-in DoS guards.**
 
 ## The problem everyone has (and hates)
