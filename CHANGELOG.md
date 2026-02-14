@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Add example file to pub.dev.
+
 ## 1.0.0
 
 - Stable public API.

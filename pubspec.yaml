@@ -1,6 +1,6 @@
 name: framer
 description: Incremental framing for Stream<List<int>> with hard progress guarantees, spill/drain-safe codecs, and a fast ring buffer.
-version: 1.0.0
+version: 1.0.1
 
 # Publishing metadata (update URLs when you create the GitHub repo).
 repository: https://github.com/jonataslaw/framer
