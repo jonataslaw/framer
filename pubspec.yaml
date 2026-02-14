@@ -1,0 +1,23 @@
+name: framer
+description: Incremental framing for Stream<List<int>> with hard progress guarantees, spill/drain-safe codecs, and a fast ring buffer.
+version: 1.0.0
+
+# Publishing metadata (update URLs when you create the GitHub repo).
+repository: https://github.com/jonataslaw/framer
+issue_tracker: https://github.com/jonataslaw/framer/issues
+
+topics:
+  - parsing
+  - streaming
+  - protocols
+  - sse
+  - websocket
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.25.0

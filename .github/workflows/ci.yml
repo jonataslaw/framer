@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── Static checks ────────────────────────────────────────────
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart format --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+
+  # ── Tests (stable + dev) ─────────────────────────────────────
+  test:
+    needs: analyze
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sdk: [stable, dev]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+      - run: dart pub get
+      - run: dart test
+
+  # ── 100 % line coverage gate ─────────────────────────────────
+  coverage:
+    needs: analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart pub global activate coverage
+      - run: dart test --coverage=coverage
+      - name: Generate LCOV & enforce 100 %
+        run: |
+          format_coverage \
+            --packages=.dart_tool/package_config.json \
+            --report-on=lib \
+            --lcov \
+            --in=coverage \
+            --out=coverage/lcov.info
+
+          awk -F: '
+            /^LF:/{lf+=$2}
+            /^LH:/{lh+=$2}
+            END {
+              if (lf==0) { print "::error::No lines tracked"; exit 1 }
+              printf "Coverage: %.2f%% (%d/%d)\n", lh/lf*100, lh, lf
+              if (lh!=lf) {
+                printf "::error::Coverage is %.2f%%, expected 100%%\n", lh/lf*100
+                exit 1
+              }
+            }
+          ' coverage/lcov.info
