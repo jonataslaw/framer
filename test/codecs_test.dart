@@ -206,7 +206,8 @@ void main() {
   });
 
   test('WebSocketFrameCodec handles extended length (126)', () async {
-    final payload = Uint8List.fromList(List<int>.generate(126, (i) => i & 0xFF));
+    final payload =
+        Uint8List.fromList(List<int>.generate(126, (i) => i & 0xFF));
 
     final mask = [1, 2, 3, 4];
     final maskedPayload = Uint8List(payload.length);
@@ -223,7 +224,8 @@ void main() {
       ...maskedPayload,
     ]);
 
-    final stream = Stream<Uint8List>.fromIterable(_chunk(raw, max: 3, seed: 31));
+    final stream =
+        Stream<Uint8List>.fromIterable(_chunk(raw, max: 3, seed: 31));
     final codec = WebSocketFrameCodec(maxFrameSize: 1024, requireMask: true);
 
     final frames = await stream.decodeFrames(codec, capacity: 16).toList();
@@ -235,7 +237,8 @@ void main() {
     // Use a length that still fits within maxFrameSize to ensure this path
     // is exercised without tripping the guard.
     const len = 256;
-    final payload = Uint8List.fromList(List<int>.generate(len, (i) => (i * 7) & 0xFF));
+    final payload =
+        Uint8List.fromList(List<int>.generate(len, (i) => (i * 7) & 0xFF));
 
     final mask = [9, 8, 7, 6];
     final maskedPayload = Uint8List(payload.length);
@@ -259,7 +262,8 @@ void main() {
       ...maskedPayload,
     ]);
 
-    final stream = Stream<Uint8List>.fromIterable(_chunk(raw, max: 4, seed: 41));
+    final stream =
+        Stream<Uint8List>.fromIterable(_chunk(raw, max: 4, seed: 41));
     final codec = WebSocketFrameCodec(maxFrameSize: 512, requireMask: true);
 
     final frames = await stream.decodeFrames(codec, capacity: 32).toList();

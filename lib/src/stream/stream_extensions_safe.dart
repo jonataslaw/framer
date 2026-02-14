@@ -7,7 +7,6 @@ import '../frame/framer.dart';
 import '../errors/framer_exceptions.dart';
 
 extension FramingX on Stream<List<int>> {
-
   /// Decode frames from a chunked byte stream.
   ///
   /// Notes:
